@@ -61,7 +61,7 @@ public class ShoppingCartController
         User user = userService.getByUserName(userName);
         int userId = user.getId();
 
-        ShoppingCart emptyCart = shoppingCartService.clearCart(userId);
+        ShoppingCart emptyCart = shoppingCartService.deleteCart(userId);
         return ResponseEntity.ok(emptyCart);
     }
 
