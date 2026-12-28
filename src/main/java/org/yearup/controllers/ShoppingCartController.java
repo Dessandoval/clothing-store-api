@@ -37,15 +37,16 @@ public class ShoppingCartController
         return shoppingCartService.getByUserId(userId);
     }
 
-    // add a POST method to add a product to the cart - the url should be
-    // https://localhost:8080/cart/products/15  (15 is the productId to be added)
-    // return the updated cart with status 201 Created
-//    @PostMapping("/products/{id}")
-//    public ResponseEntity<ShoppingCart> addProduct(@PathVariable int productId, Principal principal){
-//
-//        ShoppingCart updatedCart = shoppingCartService.addProduct(userId, productId);
-//        return ResponseEntity.status(HttpStatus.CREATED).body(updatedCart);
-//    }
+    @PostMapping("/products/{productId}")
+    public ResponseEntity<ShoppingCart> addProduct(@PathVariable int productId, Principal principal) {
+
+        String userName = principal.getName();
+        User user = userService.getByUserName(userName);
+        int userId = user.getId();
+
+        ShoppingCart cart = shoppingCartService.addProduct(userId, productId);
+        return ResponseEntity.status(HttpStatus.CREATED).body(cart);
+    }
 
 
     // add a PUT method to update an existing product in the cart - the url should be
@@ -53,7 +54,15 @@ public class ShoppingCartController
     // the BODY should be a ShoppingCartItem - quantity is the only value that will be updated; return the cart (200 OK)
 
 
-    // add a DELETE method to clear all products from the current users cart
-    // https://localhost:8080/cart  - return the (now empty) cart so the front end can refresh it (200 OK)
+    @DeleteMapping
+    public ResponseEntity<ShoppingCart> deleteCart(Principal principal) {
+
+        String userName = principal.getName();
+        User user = userService.getByUserName(userName);
+        int userId = user.getId();
+
+        ShoppingCart emptyCart = shoppingCartService.clearCart(userId);
+        return ResponseEntity.ok(emptyCart);
+    }
 
 }
