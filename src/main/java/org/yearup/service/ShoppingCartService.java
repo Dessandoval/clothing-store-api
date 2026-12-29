@@ -40,7 +40,6 @@ public class ShoppingCartService
         return cart;
     }
 
-    // add additional methods here
     public ShoppingCart addProduct(int userId, int productId) {
         CartItem existing = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
 
@@ -65,5 +64,15 @@ public class ShoppingCartService
     public void deleteCart(int userId) {
 
         shoppingCartRepository.deleteByUserId(userId);
+    }
+
+    public ShoppingCart updateQuantity(int userId, int productId, int quantity){
+        CartItem item = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
+
+        if (item != null) {
+            item.setQuantity(quantity);
+            shoppingCartRepository.save(item);
+        }
+        return getByUserId(userId);
     }
 }
