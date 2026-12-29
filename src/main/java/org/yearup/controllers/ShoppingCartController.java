@@ -17,7 +17,7 @@ import java.security.Principal;
 @PreAuthorize("isAuthenticated()")
 public class ShoppingCartController
 {
-    // a shopping cart controller depends on the service layer
+
     private ShoppingCartService shoppingCartService;
     private UserService userService;
 
@@ -26,7 +26,7 @@ public class ShoppingCartController
         this.userService = userService;
     }
 
-    // each method in this controller requires a Principal object as a parameter
+
     @GetMapping()
     public ShoppingCart getCart(Principal principal)
     {
@@ -55,14 +55,15 @@ public class ShoppingCartController
 
 
     @DeleteMapping
-    public ResponseEntity<ShoppingCart> deleteCart(Principal principal) {
+    public ShoppingCart deleteCart(Principal principal) {
 
-        String userName = principal.getName();
-        User user = userService.getByUserName(userName);
-        int userId = user.getId();
+        int userId = getUserId(principal);
+        shoppingCartService.deleteCart(userId);
+        return shoppingCartService.getByUserId(userId);
+    }
 
-        ShoppingCart emptyCart = shoppingCartService.deleteCart(userId);
-        return ResponseEntity.ok(emptyCart);
+    private int getUserId(Principal principal) {
+        return userService.getByUserName(principal.getName()).getId();
     }
 
 }

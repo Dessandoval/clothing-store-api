@@ -62,8 +62,8 @@ public class ShoppingCartService
     }
 
     @Transactional
-    public ShoppingCart deleteCart(int userId) {
+    public void deleteCart(int userId) {
+
         shoppingCartRepository.deleteByUserId(userId);
-        return getByUserId(userId);
     }
 }
