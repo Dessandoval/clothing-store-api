@@ -19,6 +19,14 @@ A Spring Boot e-commerce backend application that lets shoppers browse products 
 
 ![Screenshot 2026-12-29 130800.png](images/Screenshot%202026-12-29%20130800.png)
 
+![Screenshot 2026-12-30 085918.png](images/Screenshot%202026-12-30%20085918.png)
+
+![Screenshot 2026-12-30 085946.png](images/Screenshot%202026-12-30%20085946.png)
+
+![Screenshot 2026-12-30 090120.png](images/Screenshot%202026-12-30%20090120.png)
+
+![Screenshot 2026-12-30 090148.png](images/Screenshot%202026-12-30%20090148.png)
+
 ## Interesting code
 
 This was a simple code that took my awhile to get due the check failing. this code checks if the item is already in the cart, either adds it or bumps the count by one, and then hands back the whole updated cart.
